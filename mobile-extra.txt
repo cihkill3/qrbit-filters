@@ -1,0 +1,11 @@
+! Title: Qrbit — 모바일 사이트 보강
+! Description: 모바일 웹 사이트에서 기본 필터 목록이 놓치는 광고 요소를 보강한다.
+! Expires: 1 day
+! Homepage: https://github.com/cihkill3/qrbit-filters
+! License: GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html)
+! 규칙 형식은 uBlock Origin(GPL-3.0) scriptlet 문법을 따른다. 원본: https://github.com/uBlockOrigin/uAssets
+m.youtube.com##+js(json-prune-fetch-response, playerResponse.adPlacements adPlacements, , propsToMatch, /\/youtubei\/v1\/(player|next)/)
+m.youtube.com##+js(json-prune-xhr-response, playerResponse.adPlacements adPlacements, , propsToMatch, /\/youtubei\/v1\/(player|next)/)
+m.youtube.com##ytm-companion-slot
+m.youtube.com##ytm-promoted-sparkles-web-renderer
+m.youtube.com##ad-slot-renderer
