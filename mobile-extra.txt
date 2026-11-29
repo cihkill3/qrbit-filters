@@ -4,8 +4,19 @@
 ! Homepage: https://github.com/cihkill3/qrbit-filters
 ! License: GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html)
 ! 규칙 형식은 uBlock Origin(GPL-3.0) scriptlet 문법을 따른다. 원본: https://github.com/uBlockOrigin/uAssets
-m.youtube.com##+js(json-prune-fetch-response, playerResponse.adPlacements adPlacements, , propsToMatch, /\/youtubei\/v1\/(player|next)/)
-m.youtube.com##+js(json-prune-xhr-response, playerResponse.adPlacements adPlacements, , propsToMatch, /\/youtubei\/v1\/(player|next)/)
+!
+! m.youtube.com: 플레이어 응답의 광고 정보(adPlacements·adSlots·playerAds)를 지우면 서버가 스트림에 끼워 넣은
+! 광고 구간을 플레이어가 모른 채 그 길이만큼 기다린다(W19 측정: 본편 시작 중앙값 1.0초 → 6.5초).
+! 그래서 m.youtube.com에서는 광고 정보를 지우는 uBO 규칙을 끄고, 광고가 보이면 빨리 넘긴다.
+! 예외 규칙은 원래 규칙의 괄호 안 글자와 정확히 같아야 한다. uBO 목록이 바뀌면 함께 고친다.
+m.youtube.com#@#+js(set, ytInitialPlayerResponse.playerAds, undefined)
+m.youtube.com#@#+js(set, ytInitialPlayerResponse.adPlacements, undefined)
+m.youtube.com#@#+js(set, ytInitialPlayerResponse.adSlots, undefined)
+m.youtube.com#@#+js(set, playerResponse.adPlacements, undefined)
+m.youtube.com#@#+js(json-prune, playerResponse.adPlacements playerResponse.playerAds playerResponse.adSlots adPlacements playerAds adSlots important)
+m.youtube.com#@#+js(json-prune, playerResponse.adPlacements playerResponse.playerAds playerResponse.adSlots adPlacements playerAds adSlots legacyImportant)
+m.youtube.com#@#+js(json-prune-fetch-response, endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.playerAds endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.adPlacements endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.adSlots, , propsToMatch, /resolve_url?)
+m.youtube.com##+js(qrbit-ad-skip, #movie_player, ad-showing ad-interrupting, .ytp-ad-skip-button-modern\, .ytp-skip-ad-button\, .ytp-ad-skip-button, 0)
 m.youtube.com##ytm-companion-slot
 m.youtube.com##ytm-promoted-sparkles-web-renderer
 m.youtube.com##ad-slot-renderer
