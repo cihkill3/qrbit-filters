@@ -17,6 +17,9 @@ m.youtube.com#@#+js(json-prune, playerResponse.adPlacements playerResponse.playe
 m.youtube.com#@#+js(json-prune, playerResponse.adPlacements playerResponse.playerAds playerResponse.adSlots adPlacements playerAds adSlots legacyImportant)
 m.youtube.com#@#+js(json-prune-fetch-response, endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.playerAds endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.adPlacements endpoint.watchEndpoint.unserializedPrefetchData.playerResponse.adSlots, , propsToMatch, /resolve_url?)
 m.youtube.com##+js(qrbit-ad-skip, #movie_player, ad-showing ad-interrupting, .ytp-ad-skip-button-modern\, .ytp-skip-ad-button\, .ytp-ad-skip-button, 0)
+! m.youtube.com: 새로 연 페이지(새로고침 포함)는 소리 없이 재생하면서 소리 켜기 버튼을 띄운다. 브라우저가 소리 있는 재생을
+! 허용할 때만(앱: 이 탭에서 사이트를 한 번 누른 뒤) 그 버튼을 눌러 준다. 허용되지 않으면 아무것도 하지 않는다.
+m.youtube.com##+js(qrbit-sound-click, .ytp-unmute)
 m.youtube.com##ytm-companion-slot
 m.youtube.com##ytm-promoted-sparkles-web-renderer
 m.youtube.com##ad-slot-renderer
