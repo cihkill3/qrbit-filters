@@ -20,6 +20,9 @@ m.youtube.com##+js(qrbit-ad-skip, #movie_player, ad-showing ad-interrupting, .yt
 ! m.youtube.com: 새로 연 페이지(새로고침 포함)는 소리 없이 재생하면서 소리 켜기 버튼을 띄운다. 브라우저가 소리 있는 재생을
 ! 허용할 때만(앱: 이 탭에서 사이트를 한 번 누른 뒤) 그 버튼을 눌러 준다. 허용되지 않으면 아무것도 하지 않는다.
 m.youtube.com##+js(qrbit-sound-click, .ytp-unmute)
+! m.youtube.com: 앱이 영상 속도를 정하면(이 탭에서 바꾼 속도를 다음 영상에 다시 적용, 두 손가락 속도 조절) 재생은 그 속도로 되지만
+! 플레이어의 속도 상태(설정 메뉴의 재생 속도)는 따로다. 같은 값으로 맞춘다. 플레이어가 받는 범위(0.25~2배) 밖의 값은 넣지 않는다.
+m.youtube.com##+js(qrbit-rate-sync, #movie_player, setPlaybackRate, getPlaybackRate, 0.25, 2)
 m.youtube.com##ytm-companion-slot
 m.youtube.com##ytm-promoted-sparkles-web-renderer
 m.youtube.com##ad-slot-renderer
