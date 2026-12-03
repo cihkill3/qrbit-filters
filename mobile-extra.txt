@@ -26,3 +26,8 @@ m.youtube.com##+js(qrbit-rate-sync, #movie_player, setPlaybackRate, getPlaybackR
 m.youtube.com##ytm-companion-slot
 m.youtube.com##ytm-promoted-sparkles-web-renderer
 m.youtube.com##ad-slot-renderer
+! m.ppomppu.co.kr: 게시글 본문 아래에 사이트 서버에서 직접 내보내는 배너(zboard/data3/banner/right)가 끼어 있어 기본 목록이 놓친다.
+! 이미지 요청을 막고, 남는 빈 칸(위아래 여백)도 숨긴다. 첫 화면 게시글 목록 사이의 광고 칸(내용은 이미 차단됨)도 접는다.
+||ppomppu.co.kr/zboard/data3/banner/right/$image,domain=ppomppu.co.kr
+m.ppomppu.co.kr##.bbs.view > div:has(> div > a > img[src*="/zboard/data3/banner/"])
+m.ppomppu.co.kr##.js-main-bbs-list-ad
